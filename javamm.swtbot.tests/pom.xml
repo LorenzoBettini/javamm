@@ -19,9 +19,21 @@
     <!-- Workaround for https://bugs.eclipse.org/bugs/show_bug.cgi?id=397015 -->
     <sonar.sources></sonar.sources>
     <sonar.tests>src</sonar.tests>
+    <product-archive-type>tar.gz</product-archive-type>
   </properties>
 
   <profiles>
+    <profile>
+      <id>windows-product-archive</id>
+      <activation>
+        <os>
+          <family>Windows</family>
+        </os>
+      </activation>
+      <properties>
+        <product-archive-type>zip</product-archive-type>
+      </properties>
+    </profile>
     <profile>
       <id>macosx-jvm-flags</id>
       <activation>
@@ -56,7 +68,7 @@
                   <groupId>${project.groupId}</groupId>
                   <artifactId>javamm.site</artifactId>
                   <version>${project.version}</version>
-                  <type>zip</type>
+                  <type>${product-archive-type}</type>
                   <classifier>${tycho.env.osgi.os}.${tycho.env.osgi.ws}.${tycho.env.osgi.arch}</classifier>
                   <!-- this is where tycho surefire expects/creates the installation 
                     under test by default -->

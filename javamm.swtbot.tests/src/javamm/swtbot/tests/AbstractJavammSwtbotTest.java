@@ -14,12 +14,14 @@ import org.eclipse.core.resources.IResource;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.TreeItem;
+import org.eclipse.swtbot.swt.finder.SWTBot;
 import org.eclipse.swtbot.eclipse.finder.SWTWorkbenchBot;
 import org.eclipse.swtbot.eclipse.finder.widgets.SWTBotView;
 import org.eclipse.swtbot.swt.finder.exceptions.WidgetNotFoundException;
 import org.eclipse.swtbot.swt.finder.finders.UIThreadRunnable;
 import org.eclipse.swtbot.swt.finder.results.ListResult;
 import org.eclipse.swtbot.swt.finder.utils.SWTBotPreferences;
+import org.eclipse.swtbot.swt.finder.waits.ICondition;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotMenu;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotShell;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotTree;
@@ -187,6 +189,25 @@ public abstract class AbstractJavammSwtbotTest {
 		assertTrue("Project doesn't exist", isProjectCreated(projectName));
 	}
 
+	private void fileNewOther() {
+		bot.waitUntil(new ICondition() {
+			@Override
+			public boolean test() throws Exception {
+				bot.menu("File").menu("New").menu("Other...").click();
+				return true;
+			}
+
+			@Override
+			public void init(SWTBot bot) {
+			}
+
+			@Override
+			public String getFailureMessage() {
+				return "Failed File -> New -> Other...";
+			}
+		});
+	}
+
 	protected void createFile(String fileType, String name, String...path) {
 		bot.menu("File").menu("New").menu(fileType).click();
 
@@ -205,18 +226,19 @@ public abstract class AbstractJavammSwtbotTest {
 
 	protected void importExampleProjectAndAssertNoErrorMarker(String projectType,
 			String mainProjectId) throws CoreException {
-		bot.menu("File").menu("New").menu("Other...").click();
+		fileNewOther();
 
-		SWTBotShell shell = bot.shell("Select a wizard");
+		SWTBotShell shell = bot.shell("New");
 		shell.activate();
-		SWTBotTreeItem categoryNode = bot.tree().expandNode(CATEGORY_NAME);
+		SWTBotTree wizardTree = shell.bot().tree();
+		SWTBotTreeItem categoryNode = wizardTree.expandNode(CATEGORY_NAME);
 		waitForNodes(categoryNode);
 		SWTBotTreeItem examplesNode = categoryNode.expandNode("Examples");
 		waitForNodes(examplesNode);
 		examplesNode.select(projectType);
-		bot.button("Next >").click();
+		shell.bot().button("Next >").click();
 
-		bot.button("Finish").click();
+		shell.bot().button("Finish").click();
 
 		// creation of a project might require some time
 		bot.waitUntil(shellCloses(shell), SWTBotPreferences.TIMEOUT);
