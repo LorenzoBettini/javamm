@@ -19,9 +19,15 @@
     label="Javamm">
   <setupTask
       xsi:type="jdt:JRETask"
-      version="JavaSE-11"
-      location="${jre.location-11}">
+      version="JavaSE-21"
+      location="${jre.location-21}">
     <description>Define the JRE needed to compile and run the Java projects of ${scope.project.label}</description>
+  </setupTask>
+  <setupTask
+      xsi:type="jdt:JRETask"
+      version="JavaSE-25"
+      location="${jre.location-25}">
+    <description>Define the JRE needed to run Eclipse and build ${scope.project.label}</description>
   </setupTask>
   <setupTask
       xsi:type="setup:EclipseIniTask"
@@ -97,7 +103,7 @@
   <setupTask
       xsi:type="setup:VariableTask"
       name="eclipse.target.platform"
-      defaultValue="2022-06"
+      defaultValue="2026-09"
       storageURI="scope://Workspace"/>
   <setupTask
       xsi:type="setup:ResourceCreationTask"
@@ -296,9 +302,9 @@
       <requirement
           name="org.eclipse.xtext.sdk.feature.group"/>
       <requirement
-          name="org.eclipse.emf.mwe2.language.sdk.feature.group"/>
+          name="org.eclipse.emf.mwe2.launcher.feature.group"/>
       <requirement
-          name="org.eclipse.emf.mwe2.runtime.sdk.feature.group"/>
+          name="org.eclipse.swtbot.eclipse.feature.group"/>
       <requirement
           name="de.itemis.xtext.antlr.feature.feature.group"/>
       <requirement
@@ -306,11 +312,13 @@
       <sourceLocator
           rootFolder="${git.clone.location}"/>
       <repositoryList
-          name="2022-06">
+          name="2026-09">
         <repository
-            url="https://download.eclipse.org/releases/2022-06"/>
+            url="https://download.eclipse.org/releases/2026-09"/>
         <repository
-            url="https://download.itemis.com/updates/releases/2.1.1/"/>
+            url="https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/2026-09"/>
+        <repository
+            url="https://artifacts.itemis.cloud/repository/p2/xtext-updates/releases/2.1.1"/>
         <repository
             url="${xtext.site}"/>
         <repository
@@ -456,15 +464,15 @@
     <setupTask
         xsi:type="setup:VariableTask"
         name="mwe2.site"
-        value="https://download.eclipse.org/modeling/emft/mwe/updates/releases/2.13.0"/>
+        value="https://download.eclipse.org/modeling/emft/mwe/updates/releases/2.27.0"/>
     <setupTask
         xsi:type="setup:VariableTask"
         name="xtext.site"
-        value="https://download.eclipse.org/modeling/tmf/xtext/updates/releases/2.27.0/"/>
+        value="https://download.eclipse.org/modeling/tmf/xtext/updates/releases/2.44.0/"/>
     <setupTask
         xsi:type="setup:VariableTask"
         name="jbase.site"
-        value="https://lorenzobettini.github.io/jbase-releases/updates/1.x/1.1.x/"/>
+        value="https://lorenzobettini.github.io/jbase-releases/updates/1.x/1.2.x/"/>
     <setupTask
         xsi:type="setup.p2:P2Task"
         id="p2.org.eclipse.xtext"
@@ -472,7 +480,7 @@
         licenseConfirmationDisabled="true">
       <requirement
           name="org.eclipse.xtext.sdk.feature.group"
-          versionRange="[2.27.0,2.28.0)"/>
+          versionRange="[2.44.0,2.45.0)"/>
       <requirement
           name="de.itemis.xtext.antlr.feature.feature.group"/>
       <repository
@@ -480,7 +488,7 @@
       <repository
           url="${mwe2.site}"/>
       <repository
-          url="https://download.itemis.com/updates/releases/2.1.1/"/>
+          url="https://artifacts.itemis.cloud/repository/p2/xtext-updates/releases/2.1.1"/>
       <description>Xtext &amp; Xtend</description>
     </setupTask>
   </stream>

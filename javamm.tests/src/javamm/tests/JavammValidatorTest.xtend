@@ -1073,20 +1073,18 @@ class JavammValidatorTest extends JavammAbstractTest {
 		'''.parse.assertIssuesAsStrings("Type mismatch: cannot convert from Object to String")
 	}
 
-	@Test def void testFinalVariableNotInitialized() {
+	@Test def void testFinalVariableReadBeforeInitialization() {
 		'''
 		final int i;
-		'''.parse.assertError(
-			jbasePack.XJVariableDeclaration,
-			IssueCodes.MISSING_INITIALIZATION,
-			"Value must be initialized"
-		)
+		System.out.println(i);
+		'''.parse.assertVariableNotInitialized("i")
 	}
 
-	@Test def void testFinalVariableNotInitialized2() {
+	@Test def void testAdditionalFinalVariableReadBeforeInitialization() {
 		'''
 		final int i = 0, j;
-		'''.parse.assertErrorsAsStrings("Value must be initialized")
+		System.out.println(j);
+		'''.parse.assertVariableNotInitialized("j")
 	}
 
 	@Test def void testAssignmentToFinalVariable() {
@@ -1131,7 +1129,7 @@ class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test def void testAssignmentToFinalParameterInForEachLoop() {
 		'''
-		java.util.List<String> strings;
+		java.util.List<String> strings = java.util.List.of("a");
 		for (final String s : strings)
 			s = "a";
 		'''.parse.assertIssuesAsStrings("Assignment to final parameter")
@@ -1256,9 +1254,9 @@ class JavammValidatorTest extends JavammAbstractTest {
 		'''
 		input.parse.assertError(
 			jbasePack.XJCharLiteral,
-			JbaseIssueCodes.INVALID_CHARACTER_CONSTANT,
+			Diagnostic.SYNTAX_DIAGNOSTIC,
 			input.indexOf("'\\at'"), 5,
-			"Invalid character constant"
+			"Invalid escape sequence"
 		)
 	}
 

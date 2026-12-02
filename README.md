@@ -9,6 +9,8 @@ Starting from version 1.7.0, Java-- **requires Java 8**.
 
 Starting from version 1.13.0, Java-- **requires Java 11**.
 
+The current projects target Java 21. Building Java-- or running its Eclipse 2026-09 distribution requires Java 25.
+
 You can either install Java-- SDK into an existing Eclipse or download a pre-configured Eclipse distribution with Java-- installed (choosing the one for your operating system).
 
 ### Eclipse update site (updated)
@@ -30,4 +32,4 @@ https://sourceforge.net/projects/javamm/files/products/
 
 **For macOS users**: depending on the version of your macOS, when you try to run the `javamm.app` you may run into an error that says "the application is damaged and can't be opened". This problem can be overcome by running the following command from the terminal (from the directory where the `javamm.app` is located): `xattr -c javamm.app`.
 
-[![Java CI with Maven](https://github.com/LorenzoBettini/javamm/actions/workflows/maven.yml/badge.svg)](https://github.com/LorenzoBettini/javamm/actions/workflows/maven.yml) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=javamm%3Ajavamm.parent&metric=alert_status)](https://sonarcloud.io/dashboard?id=javamm%3Ajavamm.parent)
+[![Java CI with Maven](https://github.com/LorenzoBettini/javamm/actions/workflows/maven.yml/badge.svg)](https://github.com/LorenzoBettini/javamm/actions/workflows/maven.yml) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=LorenzoBettini_javamm&metric=alert_status)](https://sonarcloud.io/dashboard?id=LorenzoBettini_javamm)

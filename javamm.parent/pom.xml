@@ -12,21 +12,23 @@
   <parent>
     <groupId>io.github.lorenzobettini.xtextutils</groupId>
     <artifactId>xtext-tycho-parent</artifactId>
-    <version>0.8.0</version>
+    <version>0.26.0</version>
     <relativePath></relativePath>
   </parent>
 
   <properties>
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <xtext-version>${xtextVersion}</xtext-version>
-    <eclipse-version>2022-06</eclipse-version>
+    <eclipse-version>2026-09</eclipse-version>
     <jbase-major-version>1</jbase-major-version>
-    <jbase-minor-version>1</jbase-minor-version>
+    <jbase-minor-version>2</jbase-minor-version>
     <jbase-version>${jbase-major-version}.${jbase-minor-version}.0</jbase-version>
 
     <target-file-name>javamm.target</target-file-name>
 
-    <!-- Sonarqube -->
+    <!-- SonarCloud -->
+    <sonar.projectKey>LorenzoBettini_javamm</sonar.projectKey>
     <jacoco-aggregate-report>javamm.tests.report/target/site/jacoco-aggregate/jacoco.xml</jacoco-aggregate-report>
 
     <sonar.coverage.jacoco.xmlReportPaths>
@@ -278,11 +280,30 @@
         <plugin>
           <groupId>org.sonarsource.scanner.maven</groupId>
           <artifactId>sonar-maven-plugin</artifactId>
-          <version>3.9.0.2155</version>
+          <version>5.5.0.6356</version>
         </plugin>
       </plugins>
     </pluginManagement>
     <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-build-java</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[25,)</version>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.eclipse.tycho</groupId>
         <artifactId>target-platform-configuration</artifactId>
@@ -295,18 +316,6 @@
               <classifier>${target-file-name}</classifier>
             </artifact>
           </target>
-          <environments combine.children="append">
-            <environment>
-              <os>macosx</os>
-              <ws>cocoa</ws>
-              <arch>aarch64</arch>
-            </environment>
-            <environment>
-              <os>linux</os>
-              <ws>gtk</ws>
-              <arch>aarch64</arch>
-            </environment>
-          </environments>
         </configuration>
       </plugin>
     </plugins>

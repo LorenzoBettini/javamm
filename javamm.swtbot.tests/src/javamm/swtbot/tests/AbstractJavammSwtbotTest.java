@@ -207,7 +207,7 @@ public abstract class AbstractJavammSwtbotTest {
 			String mainProjectId) throws CoreException {
 		bot.menu("File").menu("New").menu("Other...").click();
 
-		SWTBotShell shell = bot.shell("Select a wizard");
+		SWTBotShell shell = bot.shell("New");
 		shell.activate();
 		SWTBotTreeItem categoryNode = bot.tree().expandNode(CATEGORY_NAME);
 		waitForNodes(categoryNode);
