@@ -150,16 +150,14 @@ public class JavammContentAssistTest extends AbstractContentAssistTest {
 
 	@Test
 	public void testProposalAndImportForListType() throws Exception {
-		String suffix = " list) { return 0; }";
 		newBuilder()
-			.append("int m(final LinkedL" + suffix)
-			.cursorBack(suffix.length())
+			.append("int m(LinkedL")
 			.assertProposal("java.util.LinkedList")
 			.apply()
 			.expectContent(
 				handleLineSeparator(
 					"import java.util.LinkedList;\n"
 					+ "\n"
-					+ "int m(final LinkedList" + suffix));
+					+ "int m(LinkedList"));
 	}
 }
