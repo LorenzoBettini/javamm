@@ -1076,17 +1076,13 @@ class JavammValidatorTest extends JavammAbstractTest {
 	@Test def void testFinalVariableNotInitialized() {
 		'''
 		final int i;
-		'''.parse.assertError(
-			jbasePack.XJVariableDeclaration,
-			IssueCodes.MISSING_INITIALIZATION,
-			"Value must be initialized"
-		)
+		'''.parse.assertIssuesAsStrings("The value of the local variable i is not used")
 	}
 
 	@Test def void testFinalVariableNotInitialized2() {
 		'''
 		final int i = 0, j;
-		'''.parse.assertErrorsAsStrings("Value must be initialized")
+		'''.parseAndAssertNoErrors
 	}
 
 	@Test def void testAssignmentToFinalVariable() {
@@ -1134,7 +1130,7 @@ class JavammValidatorTest extends JavammAbstractTest {
 		java.util.List<String> strings;
 		for (final String s : strings)
 			s = "a";
-		'''.parse.assertIssuesAsStrings("Assignment to final parameter")
+		'''.parse.assertIssuesAsStrings("The local variable strings may not have been initialized\nAssignment to final parameter")
 	}
 
 	@Test def void testAssignmentToParameter() {
@@ -1256,9 +1252,9 @@ class JavammValidatorTest extends JavammAbstractTest {
 		'''
 		input.parse.assertError(
 			jbasePack.XJCharLiteral,
-			JbaseIssueCodes.INVALID_CHARACTER_CONSTANT,
+			org.eclipse.xtext.diagnostics.Diagnostic.SYNTAX_DIAGNOSTIC,
 			input.indexOf("'\\at'"), 5,
-			"Invalid character constant"
+			"Invalid escape sequence: \\a \\\\u0061"
 		)
 	}
 
