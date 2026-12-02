@@ -42,27 +42,31 @@
       <!-- unpack provisioned product archive before running tests -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
+        <artifactId>maven-antrun-plugin</artifactId>
         <executions>
           <execution>
             <id>unpack-product</id>
             <phase>compile</phase>
             <goals>
-              <goal>unpack</goal>
+              <goal>run</goal>
             </goals>
             <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>${project.groupId}</groupId>
-                  <artifactId>javamm.site</artifactId>
-                  <version>${project.version}</version>
-                  <type>zip</type>
-                  <classifier>${tycho.env.osgi.os}.${tycho.env.osgi.ws}.${tycho.env.osgi.arch}</classifier>
-                  <!-- this is where tycho surefire expects/creates the installation 
-                    under test by default -->
-                  <outputDirectory>${project.build.directory}/work</outputDirectory>
-                </artifactItem>
-              </artifactItems>
+              <target>
+                <mkdir dir="${project.build.directory}/work"/>
+                <echo message="Looking for product in ${project.basedir}/../javamm.site/target/products"/>
+                <copy todir="${project.build.directory}/work">
+                  <fileset dir="${project.basedir}/../javamm.site/target/products">
+                    <include name="**/*${tycho.env.osgi.os}.${tycho.env.osgi.ws}.${tycho.env.osgi.arch}.tar.gz"/>
+                    <include name="**/*${tycho.env.osgi.os}.${tycho.env.osgi.ws}.${tycho.env.osgi.arch}.zip"/>
+                  </fileset>
+                </copy>
+                <untar dest="${project.build.directory}/work" compression="gzip">
+                  <fileset dir="${project.build.directory}/work" includes="*.tar.gz"/>
+                </untar>
+                <unzip dest="${project.build.directory}/work">
+                  <fileset dir="${project.build.directory}/work" includes="*.zip"/>
+                </unzip>
+              </target>
             </configuration>
           </execution>
         </executions>
