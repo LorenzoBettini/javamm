@@ -27,7 +27,9 @@ Require-Bundle: javamm;visibility:=reexport,
  javamm.selfassessment.builder,
  org.eclipse.xtend.lib;resolution:=optional,
  javamm.ide,
- jbase.ui
+ jbase.ui,
+ org.eclipse.pde.core,
+ org.eclipse.ui.forms
 Import-Package: org.apache.log4j
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: javamm.ui.contentassist,

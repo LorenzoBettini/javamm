@@ -12,6 +12,7 @@ import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.jdt.core.IClasspathEntry;
 import org.eclipse.jdt.core.IJavaProject;
 import org.eclipse.jdt.core.JavaCore;
+import org.eclipse.xtext.ui.wizard.AbstractPluginProjectCreator;
 import org.eclipse.xtext.xbase.lib.Conversions;
 
 import com.google.common.collect.Lists;
@@ -20,7 +21,6 @@ import com.google.inject.Provider;
 
 import javamm.selfassessment.builder.builder.JavammSelfAssessmentBuilder;
 import javamm.selfassessment.builder.builder.JavammSelfAssessmentNature;
-import javamm.ui.wizard.JavammProjectCreatorCustom;
 import javamm.ui.wizard.PluginProjectFactoryCustom;
 
 /**
@@ -31,7 +31,7 @@ import javamm.ui.wizard.PluginProjectFactoryCustom;
  * @author Lorenzo Bettini
  *
  */
-public class JavammSelfAssessmentProjectCreator extends JavammProjectCreatorCustom {
+public class JavammSelfAssessmentProjectCreator extends AbstractPluginProjectCreator {
 
 	protected static final String SRC_GEN_ROOT = "src-gen";
 
@@ -46,9 +46,12 @@ public class JavammSelfAssessmentProjectCreator extends JavammProjectCreatorCust
 
 	@Override
 	protected List<String> getRequiredBundles() {
-		List<String> requiredBundles = super.getRequiredBundles();
-		requiredBundles.add("org.junit");
-		return requiredBundles;
+		return List.of("javamm.runtime", "org.junit");
+	}
+
+	@Override
+	protected String getModelFolderName() {
+		return SRC_ROOT;
 	}
 
 	@Override

@@ -636,6 +636,12 @@
             name="Java--">
       </category>
    </extension>
+   <extension point="org.eclipse.xtext.ui.projectTemplate">
+      <projectTemplateProvider
+            class="javamm.ui.JavammExecutableExtensionFactory:javamm.ui.wizard.JavammProjectTemplateProvider"
+            grammarName="javamm.Javamm">
+      </projectTemplateProvider>
+   </extension>
    
    <extension
          point="org.eclipse.ui.perspectiveExtensions">

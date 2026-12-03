@@ -605,12 +605,31 @@
 	</extension>
 	<extension
 		point="org.eclipse.ui.newWizards">
+		<category id="javamm.ui.category" name="Javamm">
+		</category>
 		<wizard
-			category="org.eclipse.xtext.projectwiz"
-			class="javamm.ui.JavammExecutableExtensionFactory:javamm.ui.wizard.JavammNewProjectWizard"
+			category="javamm.ui.category"
+			class="javamm.ui.JavammExecutableExtensionFactory:org.eclipse.xtext.ui.wizard.template.TemplateNewProjectWizard"
 			id="javamm.ui.wizard.JavammNewProjectWizard"
 			name="Javamm Project"
-				project="true">
+			icon="icons/new_Javamm_proj.gif"
+			project="true">
 		</wizard>
+	</extension>
+	<extension
+		point="org.eclipse.xtext.ui.projectTemplate">
+		<projectTemplateProvider
+			class="javamm.ui.JavammExecutableExtensionFactory:javamm.ui.wizard.JavammProjectTemplateProvider"
+			grammarName="javamm.Javamm">
+		</projectTemplateProvider>
+	</extension>
+	<extension
+		point="org.eclipse.ui.perspectiveExtensions">
+		<perspectiveExtension targetID="org.eclipse.ui.resourcePerspective">
+			<newWizardShortcut id="javamm.ui.wizard.JavammNewProjectWizard"/>
+		</perspectiveExtension>
+		<perspectiveExtension targetID="org.eclipse.jdt.ui.JavaPerspective">
+			<newWizardShortcut id="javamm.ui.wizard.JavammNewProjectWizard"/>
+		</perspectiveExtension>
 	</extension>
 </plugin>

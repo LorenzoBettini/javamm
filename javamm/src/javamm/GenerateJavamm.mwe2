@@ -45,8 +45,8 @@ Workflow {
 				generateXtendStub = false
 			}
 
-			newProjectWizardForEclipse = {
-				generate=true
+			projectWizard = {
+				generate = true
 			}
 			formatter = {
 				generateStub = true

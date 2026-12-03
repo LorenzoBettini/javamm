@@ -3,6 +3,8 @@
  */
 package javamm.swtbot.tests;
 
+import static org.eclipse.xtext.ui.testing.util.IResourcesSetupUtil.fullBuild;
+import static org.eclipse.xtext.ui.testing.util.IResourcesSetupUtil.root;
 import static org.eclipse.xtext.ui.testing.util.IResourcesSetupUtil.waitForBuild;
 import static org.junit.Assert.assertTrue;
 
@@ -27,8 +29,14 @@ public class JavammSwtBotTest extends AbstractJavammSwtbotTest {
 	private static final String HELLO_WORLD_JAVAMM = "HelloWorld.javamm";
 
 	@Test
-	public void canCreateANewJavammProject() throws CoreException { // NOSONAR the called method also asserts
-		createProjectAndAssertNoErrorMarker(PROJECT_TYPE);
+	public void canCreateANewJavammProject() throws CoreException {
+		createProject(PROJECT_TYPE);
+		var project = root().getProject(TEST_PROJECT);
+		assertTrue(project.getFile("src/javamm/" + HELLO_WORLD_JAVAMM).exists());
+		fullBuild();
+		assertErrorsInProject(0);
+		assertTrue("HelloWorld.java was not generated",
+				project.getFile("src-gen/javamm/HelloWorld.java").exists());
 	}
 
 	@Test
