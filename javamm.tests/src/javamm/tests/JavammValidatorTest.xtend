@@ -6,6 +6,7 @@ import jbase.jbase.JbasePackage
 import jbase.validation.JbaseIssueCodes
 import org.eclipse.emf.ecore.EClass
 import org.eclipse.emf.ecore.EObject
+import org.eclipse.xtext.common.types.TypesPackage
 import org.eclipse.xtext.diagnostics.Diagnostic
 import org.eclipse.xtext.diagnostics.Severity
 import org.eclipse.xtext.testing.InjectWith
@@ -13,6 +14,7 @@ import org.eclipse.xtext.testing.XtextRunner
 import org.eclipse.xtext.xbase.XbasePackage
 import org.eclipse.xtext.xbase.validation.IssueCodes
 import org.eclipse.xtext.xtype.XtypePackage
+import org.junit.Assert
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -651,21 +653,17 @@ class JavammValidatorTest extends JavammAbstractTest {
 		input.parse => [
 			assertError(
 				javammPack.javammMethod,
-				JavammValidator.DUPLICATE_METHOD,
+				IssueCodes.DUPLICATE_METHOD,
 				input.indexOf("m"), 1,
-				"Duplicate definition 'm'"
+				"Duplicate method m()"
 			)
 			assertError(
 				javammPack.javammMethod,
-				JavammValidator.DUPLICATE_METHOD,
+				IssueCodes.DUPLICATE_METHOD,
 				input.lastIndexOf("m"), 1,
-				"Duplicate definition 'm'"
+				"Duplicate method m()"
 			)
-			assertErrorsAsStrings(
-			'''
-			Duplicate definition 'm'
-			Duplicate definition 'm' '''
-			)
+			Assert.assertEquals(2, validate.filter[severity == Severity.ERROR].size)
 		]
 	}
 
@@ -724,21 +722,17 @@ class JavammValidatorTest extends JavammAbstractTest {
 		input.parse => [
 			assertError(
 				javammPack.javammMethod,
-				JavammValidator.DUPLICATE_METHOD,
+				IssueCodes.DUPLICATE_METHOD,
 				input.indexOf("m"), 1,
-				"Duplicate definition 'm'"
+				"has the same erasure m(java.util.List)"
 			)
 			assertError(
 				javammPack.javammMethod,
-				JavammValidator.DUPLICATE_METHOD,
+				IssueCodes.DUPLICATE_METHOD,
 				input.lastIndexOf("m"), 1,
-				"Duplicate definition 'm'"
+				"has the same erasure m(java.util.List)"
 			)
-			assertErrorsAsStrings(
-			'''
-			Duplicate definition 'm'
-			Duplicate definition 'm' '''
-			)
+			Assert.assertEquals(2, validate.filter[severity == Severity.ERROR].size)
 		]
 	}
 
@@ -753,12 +747,23 @@ class JavammValidatorTest extends JavammAbstractTest {
 	}
 
 
-	@Test def void testParams() {
-		'''
+	@Test def void testDuplicateParameters() {
+		val input = '''
 		void m(int i, boolean b, String i) {}
-		'''.parse.assertErrorsAsStrings(
-		'''Duplicate local variable i'''
-		)
+		'''
+		input.parse => [
+			assertError(javammPack.javammMethod, IssueCodes.DUPLICATE_PARAMETER_NAME,
+				input.indexOf("int i"), "int i".length, "Duplicate parameter i")
+			assertError(javammPack.javammMethod, IssueCodes.DUPLICATE_PARAMETER_NAME,
+				input.indexOf("String i"), "String i".length, "Duplicate parameter i")
+		]
+	}
+
+	@Test def void testVoidParameter() {
+		'''
+		void m(void p) {}
+		'''.parse.assertError(TypesPackage.Literals.JVM_PARAMETERIZED_TYPE_REFERENCE,
+			IssueCodes.INVALID_USE_OF_TYPE, "void is an invalid type for the parameter p of the method m")
 	}
 
 	@Test def void testWrongVariableDeclarationInSeveralDeclarations() {

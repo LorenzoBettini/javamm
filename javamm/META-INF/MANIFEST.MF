@@ -26,9 +26,8 @@ Export-Package: javamm,
  javamm.jvmmodel,
  javamm.parser.antlr,
  javamm.parser.antlr.internal,
+ javamm.scoping,
  javamm.serializer,
  javamm.services,
- javamm.util,
- javamm.validation,
- javamm.scoping
+ javamm.validation
 Automatic-Module-Name: javamm
