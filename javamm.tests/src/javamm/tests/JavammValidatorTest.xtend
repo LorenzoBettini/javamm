@@ -1073,6 +1073,22 @@ class JavammValidatorTest extends JavammAbstractTest {
 		'''.parse.assertIssuesAsStrings("Type mismatch: cannot convert from Object to String")
 	}
 
+	@Test def void testFinalVariableCanBeAssignedAfterDeclaration() {
+		'''
+		final int i;
+		i = 0;
+		System.out.println(i);
+		'''.parseAndAssertNoIssues
+	}
+
+	@Test def void testAdditionalFinalVariableCanBeAssignedAfterDeclaration() {
+		'''
+		final int i = 0, j;
+		j = 1;
+		System.out.println(i + j);
+		'''.parseAndAssertNoIssues
+	}
+
 	@Test def void testFinalVariableReadBeforeInitialization() {
 		'''
 		final int i;

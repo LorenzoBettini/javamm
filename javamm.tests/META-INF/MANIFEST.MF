@@ -8,7 +8,7 @@ Bundle-ActivationPolicy: lazy
 Require-Bundle: javamm,
  org.eclipse.core.runtime,
  org.eclipse.jdt.core,
- org.eclipse.xtext.xbase.lib;bundle-version="2.13.0",
+ org.eclipse.xtext.xbase.lib;bundle-version="2.44.0",
  javamm.selfassessment.builder,
  javamm.runtime,
  org.eclipse.xtext.testing,

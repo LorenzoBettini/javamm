@@ -42,13 +42,16 @@ jobs:
         clean verify -Pide-tests
     - name: Archive Test Results
       uses: actions/upload-artifact@v7
-      if: ${{ failure() }}
+      if: ${{ failure() || cancelled() }}
       with:
         name: test-results-${{ runner.os }}
-        path: '**/*.tests/target/surefire-reports'
+        include-hidden-files: true
+        path: |
+          **/*.tests/target/surefire-reports
+          **/*.tests/target/work/data/.metadata/.log
     - name: Archive UI Tests Screenshots
       uses: actions/upload-artifact@v7
-      if: ${{ failure() }}
+      if: ${{ failure() || cancelled() }}
       with:
         name: screenshots-${{ runner.os }}
         path: '**/*.tests/screenshots'
