@@ -74,6 +74,10 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 			}
 		}
 
+		private IFolder getOutputFolder() throws CoreException {
+			return workspaceRoot().getFolder(getOutputLocation());
+		}
+
 		private void clearStudentProjectDestination(IProgressMonitor monitor) throws CoreException {
 			IFolder folder = getStudentProjectDestinationFolder();
 			// don't delete the whole folder, but only its contents.
@@ -104,8 +108,7 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 	}
 
 	private void copyClassFiles(IResource resource, IProgressMonitor monitor) throws CoreException {
-		if (resource instanceof IFolder) {
-			IFolder folder = (IFolder) resource;
+		if (resource instanceof IFolder folder) {
 			for (IResource member : folder.members()) {
 				copyClassFiles(member, monitor);
 			}
@@ -116,10 +119,6 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 
 	private IFolder getStudentProjectDestinationFolder() {
 		return workspaceRoot().getFolder(getStudentProjectDestination());
-	}
-
-	private IFolder getOutputFolder() throws CoreException {
-		return workspaceRoot().getFolder(getOutputLocation());
 	}
 
 	private IPath getOutputLocation() throws CoreException {
