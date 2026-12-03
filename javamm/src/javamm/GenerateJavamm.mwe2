@@ -17,6 +17,8 @@ Workflow {
 				}
 				eclipsePlugin = {
 					enabled = true
+					// Generate Xtext's stock icons under target to keep them out of the packaged plug-in.
+					icons = "${rootPath}/javamm.ui/target/xtext-generated-icons"
 				}
 				eclipsePluginTest = {
 					enabled = true
@@ -45,8 +47,8 @@ Workflow {
 				generateXtendStub = false
 			}
 
-			newProjectWizardForEclipse = {
-				generate=true
+			projectWizard = {
+				generate = true
 			}
 			formatter = {
 				generateStub = true

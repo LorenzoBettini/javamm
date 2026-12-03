@@ -3,13 +3,14 @@
  */
 package javamm.ui.wizard.selfassessment;
 
+import org.eclipse.ui.dialogs.WizardNewProjectCreationPage;
+import org.eclipse.xtext.ui.wizard.DefaultProjectInfo;
 import org.eclipse.xtext.ui.wizard.IExtendedProjectInfo;
+import org.eclipse.xtext.ui.wizard.XtextNewProjectWizard;
 
 import com.google.inject.Inject;
 
 import javamm.selfassessment.builder.builder.JavammSelfAssessmentNature;
-import javamm.ui.wizard.JavammNewProjectWizard;
-import javamm.ui.wizard.JavammWizardNewProjectCreationPage;
 
 /**
  * We need to redefine it just to change titles, descriptions and project names.
@@ -17,7 +18,9 @@ import javamm.ui.wizard.JavammWizardNewProjectCreationPage;
  * @author Lorenzo Bettini
  *
  */
-public class JavammNewSelfAssessmentProjectWizard extends JavammNewProjectWizard {
+public class JavammNewSelfAssessmentProjectWizard extends XtextNewProjectWizard {
+
+	private WizardNewProjectCreationPage mainPage;
 
 	@Inject
 	public JavammNewSelfAssessmentProjectWizard(JavammSelfAssessmentProjectCreator projectCreator) {
@@ -25,33 +28,25 @@ public class JavammNewSelfAssessmentProjectWizard extends JavammNewProjectWizard
 		setWindowTitle("New Java-- Self-Assessment Projects");
 	}
 
-	/**
-	 * Use this method to add pages to the wizard.
-	 * The one-time generated version of this class will add a default new project page to the wizard.
-	 */
 	@Override
 	public void addPages() {
-		super.addPages();
-		JavammWizardNewProjectCreationPage mainPage = getMainPage();
+		mainPage = new WizardNewProjectCreationPage("basicNewProjectPage");
 		mainPage.setTitle("Java-- Self-Assessment Projects");
 		mainPage.setDescription("Create a new Java-- self-assessment project set.");
+		addPage(mainPage);
 	}
 
-	/**
-	 * Use this method to read the project settings from the wizard pages and feed them into the project info class.
-	 */
 	@Override
 	protected IExtendedProjectInfo getProjectInfo() {
-		IExtendedProjectInfo projectInfo = super.getProjectInfo();
-		projectInfo.setProjectName(getTeacherStudentProjectName());
+		IExtendedProjectInfo projectInfo = new DefaultProjectInfo();
+		projectInfo.setProjectName(getMainPageProjectName() + JavammSelfAssessmentNature.STUDENT_PROJECT_SUFFIX);
+		if (!mainPage.useDefaults()) {
+			projectInfo.setLocationPath(mainPage.getLocationPath());
+		}
 		return projectInfo;
 	}
 
 	protected String getMainPageProjectName() {
-		return getMainPage().getProjectName();
-	}
-
-	protected String getTeacherStudentProjectName() {
-		return getMainPageProjectName() + JavammSelfAssessmentNature.STUDENT_PROJECT_SUFFIX;
+		return mainPage.getProjectName();
 	}
 }

@@ -48,6 +48,8 @@
       **/*JvmModelGenerator.java,
       **/New*FileWizard*.java,
       **/New*Initial*.java,
+      **/*ProjectWizard.java,
+      **/*ProjectCreator.java,
       **/*ProjectFiles.java,
       **/src-gen/**,
       **/emf-gen/**,

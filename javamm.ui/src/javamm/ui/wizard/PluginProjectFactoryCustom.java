@@ -3,6 +3,7 @@
  */
 package javamm.ui.wizard;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 
 import org.eclipse.core.resources.IContainer;
@@ -23,6 +24,7 @@ import org.eclipse.xtext.ui.util.PluginProjectFactory;
 public class PluginProjectFactoryCustom extends PluginProjectFactory {
 
 	public PluginProjectFactoryCustom() {
+		setProjectDefaultCharset(StandardCharsets.UTF_8.name());
 		// compile to the same output folder used by Maven/Tycho
 		setDefaultOutput("target/classes");
 	}

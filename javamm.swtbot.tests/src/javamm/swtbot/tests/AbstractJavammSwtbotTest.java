@@ -171,6 +171,10 @@ public abstract class AbstractJavammSwtbotTest {
 
 		shell.bot().textWithLabel("Project name:").setText(TEST_PROJECT);
 
+		if (PROJECT_TYPE.equals(projectType)) {
+			shell.bot().button("Next >").click();
+			shell.bot().table().select("Java-- Example Project");
+		}
 		shell.bot().button("Finish").click();
 
 		// creation of a project might require some time
