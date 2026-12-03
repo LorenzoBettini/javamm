@@ -6,6 +6,7 @@ package javamm.swtbot.tests;
 import static org.eclipse.xtext.ui.testing.util.IResourcesSetupUtil.fullBuild;
 import static org.eclipse.xtext.ui.testing.util.IResourcesSetupUtil.root;
 import static org.eclipse.xtext.ui.testing.util.IResourcesSetupUtil.waitForBuild;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import org.eclipse.core.runtime.CoreException;
@@ -32,6 +33,7 @@ public class JavammSwtBotTest extends AbstractJavammSwtbotTest {
 	public void canCreateANewJavammProject() throws CoreException {
 		createProject(PROJECT_TYPE);
 		var project = root().getProject(TEST_PROJECT);
+		assertEquals("UTF-8", project.getDefaultCharset(false));
 		assertTrue(project.getFile("src/javamm/" + HELLO_WORLD_JAVAMM).exists());
 		fullBuild();
 		assertErrorsInProject(0);
@@ -41,9 +43,12 @@ public class JavammSwtBotTest extends AbstractJavammSwtbotTest {
 
 	@Test
 	public void canCreateNewJavammSelfAssessmentProjects() throws CoreException {
-		createProjectAndAssertCreated(SELF_ASSESSMENT_PROJECT_TYPE,
-				TEST_PROJECT + JavammSelfAssessmentNature.STUDENT_PROJECT_SUFFIX);
-		assertProjectCreated(TEST_PROJECT + JavammSelfAssessmentNature.TEACHER_PROJECT_SUFFIX);
+		String studentProject = TEST_PROJECT + JavammSelfAssessmentNature.STUDENT_PROJECT_SUFFIX;
+		String teacherProject = TEST_PROJECT + JavammSelfAssessmentNature.TEACHER_PROJECT_SUFFIX;
+		createProjectAndAssertCreated(SELF_ASSESSMENT_PROJECT_TYPE, studentProject);
+		assertProjectCreated(teacherProject);
+		assertEquals("UTF-8", root().getProject(studentProject).getDefaultCharset(false));
+		assertEquals("UTF-8", root().getProject(teacherProject).getDefaultCharset(false));
 		waitForBuild();
 		waitForBuild();
 		assertErrorsInProject(0);

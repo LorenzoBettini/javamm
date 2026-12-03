@@ -646,7 +646,16 @@
    <extension
          point="org.eclipse.ui.perspectiveExtensions">
       <perspectiveExtension
+            targetID="org.eclipse.ui.resourcePerspective">
+         <newWizardShortcut
+               id="javamm.ui.wizard.JavammNewProjectWizard">
+         </newWizardShortcut>
+      </perspectiveExtension>
+      <perspectiveExtension
             targetID="org.eclipse.jdt.ui.JavaPerspective">
+         <newWizardShortcut
+               id="javamm.ui.wizard.JavammNewProjectWizard">
+         </newWizardShortcut>
          <newWizardShortcut
                id="javamm.ui.wizard.file.NewJavammFileWizard">
          </newWizardShortcut>

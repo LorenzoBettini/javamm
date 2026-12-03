@@ -14,7 +14,7 @@ class JavammProjectTemplateProvider implements IProjectTemplateProvider {
 
 @ProjectTemplate(
 	label="Java-- Example Project",
-	icon="project_template.png",
+	icon="javamm_project.gif",
 	description="<p>A Java-- project with a runnable HelloWorld program.</p>"
 )
 final class JavammExampleProjectTemplate {
