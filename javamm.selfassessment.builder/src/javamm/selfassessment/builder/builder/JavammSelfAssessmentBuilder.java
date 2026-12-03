@@ -17,18 +17,17 @@ import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.jdt.core.JavaCore;
 
 /**
  * A project builder for self-assessment project sets: it copies the class files
- * from the bin directory of the teacher's project into the library folder of
+ * from the output directory of the teacher's project into the library folder of
  * the student's project.
  * 
  * @author Lorenzo Bettini
  *
  */
 public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
-
-	public static final String BIN = "bin";
 
 	public static final String BUILDER_ID = "javamm.selfassessment.builder.javammSelfAssessmentBuilder";
 
@@ -70,7 +69,7 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 
 		private void fullCopy(IProgressMonitor monitor) throws CoreException {
 			clearStudentProjectDestination(monitor);
-			for (IResource member : getProject().getFolder(BIN).members()) {
+			for (IResource member : getOutputFolder().members()) {
 				copyClassFiles(member, monitor);
 			}
 		}
@@ -119,6 +118,14 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 		return workspaceRoot().getFolder(getStudentProjectDestination());
 	}
 
+	private IFolder getOutputFolder() throws CoreException {
+		return workspaceRoot().getFolder(getOutputLocation());
+	}
+
+	private IPath getOutputLocation() throws CoreException {
+		return JavaCore.create(getProject()).getOutputLocation();
+	}
+
 	private IWorkspaceRoot workspaceRoot() {
 		return ResourcesPlugin.getWorkspace().getRoot();
 	}
@@ -131,10 +138,11 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 		resource.copy(finalDestinationPath, true, monitor);
 	}
 
-	private IFolder getStudentProjectDestinationFolder(IResource resource) {
-		IPath projectRelative = resource.getProjectRelativePath();
-		// remove project and bin folder
-		IPath classFileRelativePath = projectRelative.removeFirstSegments(1).removeLastSegments(1);
+	private IFolder getStudentProjectDestinationFolder(IResource resource) throws CoreException {
+		// remove the output folder and the class file name
+		IPath classFileRelativePath = resource.getFullPath()
+				.removeFirstSegments(getOutputLocation().segmentCount())
+				.removeLastSegments(1);
 		return getStudentProjectDestinationFolder().getFolder(classFileRelativePath);
 	}
 

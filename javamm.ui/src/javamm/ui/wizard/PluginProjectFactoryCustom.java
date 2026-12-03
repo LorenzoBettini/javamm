@@ -22,6 +22,11 @@ import org.eclipse.xtext.ui.util.PluginProjectFactory;
  */
 public class PluginProjectFactoryCustom extends PluginProjectFactory {
 
+	public PluginProjectFactoryCustom() {
+		// compile to the same output folder used by Maven/Tycho
+		setDefaultOutput("target/classes");
+	}
+
 	@Override
 	protected void createBuildProperties(IProject project, IProgressMonitor progressMonitor) {
 		createBuildProperties(project, getContentsForBuildProperties().toString(), progressMonitor);
