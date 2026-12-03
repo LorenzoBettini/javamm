@@ -18,7 +18,6 @@ import org.eclipse.swtbot.eclipse.finder.SWTWorkbenchBot;
 import org.eclipse.swtbot.eclipse.finder.widgets.SWTBotView;
 import org.eclipse.swtbot.swt.finder.exceptions.WidgetNotFoundException;
 import org.eclipse.swtbot.swt.finder.finders.UIThreadRunnable;
-import org.eclipse.swtbot.swt.finder.results.ListResult;
 import org.eclipse.swtbot.swt.finder.utils.SWTBotPreferences;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotMenu;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotShell;
@@ -61,14 +60,11 @@ public abstract class AbstractJavammSwtbotTest {
 		waitForBuild();
 	}
 
-	protected static void closeWelcomePage() throws InterruptedException {
-		Display.getDefault().syncExec(new Runnable() {
-			@Override
-			public void run() {
-				if (PlatformUI.getWorkbench().getIntroManager().getIntro() != null) {
-					PlatformUI.getWorkbench().getIntroManager()
-							.closeIntro(PlatformUI.getWorkbench().getIntroManager().getIntro());
-				}
+	protected static void closeWelcomePage() {
+		Display.getDefault().syncExec(() -> {
+			if (PlatformUI.getWorkbench().getIntroManager().getIntro() != null) {
+				PlatformUI.getWorkbench().getIntroManager()
+						.closeIntro(PlatformUI.getWorkbench().getIntroManager().getIntro());
 			}
 		});
 	}
@@ -113,14 +109,11 @@ public abstract class AbstractJavammSwtbotTest {
 	}
 
 	protected static SWTBotTree getProjectTree() {
-		SWTBotView packageExplorer = getPackageExplorer();
-		SWTBotTree tree = packageExplorer.bot().tree();
-		return tree;
+		return getPackageExplorer().bot().tree();
 	}
 
 	protected static SWTBotView getPackageExplorer() {
-		SWTBotView view = bot.viewByTitle(PACKAGE_EXPLORER);
-		return view;
+		return bot.viewByTitle(PACKAGE_EXPLORER);
 	}
 
 	protected SWTBotTreeItem getProjectTreeItem(String myTestProject) {
@@ -150,6 +143,7 @@ public abstract class AbstractJavammSwtbotTest {
 				buffer.append(iMarker.getAttribute(IMarker.MESSAGE) + "\n");
 				buffer.append(iMarker.getAttribute(IMarker.SEVERITY) + "\n");
 			} catch (CoreException e) {
+				// best-effort marker printing for test diagnostics
 			}
 		}
 		return buffer.toString();
@@ -239,16 +233,13 @@ public abstract class AbstractJavammSwtbotTest {
 		int count = 0;
 		while (count < retries) {
 			System.out.println("Checking that tree item " + treeItem.getText() + " has children...");
-			List<SWTBotTreeItem> foundItems = UIThreadRunnable.syncExec(new ListResult<SWTBotTreeItem>() {
-				@Override
-				public List<SWTBotTreeItem> run() {
-					TreeItem[] items = treeItem.widget.getItems();
-					List<SWTBotTreeItem> results = new ArrayList<SWTBotTreeItem>();
-					for (TreeItem treeItem : items) {
-						results.add(new SWTBotTreeItem(treeItem));
-					}
-					return results;
+			List<SWTBotTreeItem> foundItems = UIThreadRunnable.syncExec(() -> {
+				TreeItem[] items = treeItem.widget.getItems();
+				List<SWTBotTreeItem> results = new ArrayList<SWTBotTreeItem>();
+				for (TreeItem item : items) {
+					results.add(new SWTBotTreeItem(item));
 				}
+				return results;
 			});
 			if (foundItems.isEmpty()) {
 				treeItem.collapse();

@@ -53,7 +53,7 @@ public class Input {
 
 	public static char getChar(String message) {
 		InputFrame inf = new InputFrame(message);
-		if (inf.text.length() > 0) {
+		if (!inf.text.isEmpty()) {
 			return inf.text.charAt(0);
 		} else {
 			return ' ';

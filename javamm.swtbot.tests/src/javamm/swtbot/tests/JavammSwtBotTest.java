@@ -56,7 +56,7 @@ public class JavammSwtBotTest extends AbstractJavammSwtbotTest {
 	}
 
 	@Test
-	public void canRunAJavammFileAsJavaApplication() throws CoreException {
+	public void canRunAJavammFileAsJavaApplication() {
 		createProject(PROJECT_TYPE);
 		SWTBotTreeItem tree = 
 				getProjectTreeItem(TEST_PROJECT).
@@ -68,7 +68,7 @@ public class JavammSwtBotTest extends AbstractJavammSwtbotTest {
 	}
 
 	@Test
-	public void canRunAJavammEditorAsJavaApplication() throws CoreException {
+	public void canRunAJavammEditorAsJavaApplication() {
 		createProject(PROJECT_TYPE);
 		SWTBotEditor editor = bot.editorByTitle(HELLO_WORLD_JAVAMM);
 		checkLaunchContextMenu(editor.toTextEditor().contextMenu("Run As"));

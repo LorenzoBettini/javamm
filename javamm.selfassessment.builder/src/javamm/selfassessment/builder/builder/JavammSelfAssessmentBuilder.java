@@ -33,7 +33,7 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 	public static final String BUILDER_ID = "javamm.selfassessment.builder.javammSelfAssessmentBuilder";
 
 	class SelfAssessmentBuilderDeltaVisitor implements IResourceDeltaVisitor {
-		private IProgressMonitor monitor;
+		private final IProgressMonitor monitor;
 
 		public SelfAssessmentBuilderDeltaVisitor(IProgressMonitor monitor) {
 			this.monitor = monitor;
@@ -55,7 +55,7 @@ public class JavammSelfAssessmentBuilder extends IncrementalProjectBuilder {
 	}
 
 	class SelfAssessmentBuilderResourceVisitor implements IResourceVisitor {
-		private IProgressMonitor monitor;
+		private final IProgressMonitor monitor;
 
 		public SelfAssessmentBuilderResourceVisitor(IProgressMonitor monitor) {
 			this.monitor = monitor;

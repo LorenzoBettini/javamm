@@ -39,7 +39,7 @@ public class JavammSelfAssessmentProjectCreator extends JavammProjectCreatorCust
 
 	protected static final String TESTS_ROOT = "tests";
 
-	private JavammSelfAssessmentProjectFiles projectFiles = new JavammSelfAssessmentProjectFiles();
+	private final JavammSelfAssessmentProjectFiles projectFiles = new JavammSelfAssessmentProjectFiles();
 
 	@Inject
 	private Provider<PluginProjectFactoryCustom> projectFactoryProvider;
