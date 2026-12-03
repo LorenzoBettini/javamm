@@ -39,7 +39,7 @@ public abstract class AbstractJavammSwtbotTest {
 	private static SWTBotShell workbenchShell;
 
 	@BeforeClass
-	public static void beforeClass() throws Exception {
+	public static void beforeClass() {
 		bot = new SWTWorkbenchBot();
 
 		closeWelcomePage();
