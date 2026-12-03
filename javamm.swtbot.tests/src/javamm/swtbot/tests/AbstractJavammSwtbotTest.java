@@ -37,6 +37,7 @@ public abstract class AbstractJavammSwtbotTest {
 	protected static final String SELF_ASSESSMENT_PROJECT_TYPE = "Java-- Self-Assessment Projects";
 	protected static final String TEST_PROJECT = "MyTestProject";
 	protected static SWTWorkbenchBot bot;
+	private static SWTBotShell workbenchShell;
 
 	@BeforeClass
 	public static void beforeClass() throws Exception {
@@ -44,7 +45,9 @@ public abstract class AbstractJavammSwtbotTest {
 
 		closeWelcomePage();
 
-		bot.menu("Window").menu("Show View").menu(PACKAGE_EXPLORER).click();
+		workbenchShell = UIThreadRunnable.syncExec(() ->
+				new SWTBotShell(PlatformUI.getWorkbench().getWorkbenchWindows()[0].getShell()));
+		workbenchShell.menu().menu("Window").menu("Show View").menu(PACKAGE_EXPLORER).click();
 	}
 
 	@AfterClass
@@ -88,7 +91,7 @@ public abstract class AbstractJavammSwtbotTest {
 	}
 
 	private SWTBotMenu buildAutomaticallyMenu() {
-		return bot.menu("Project", 1).menu("Build Automatically");
+		return workbenchShell.menu().menu("Project", true, 1).menu("Build Automatically");
 	}
 
 	protected boolean isProjectCreated(String name) {
@@ -163,18 +166,18 @@ public abstract class AbstractJavammSwtbotTest {
 	}
 
 	protected void createProjectAndAssertCreated(String projectType, String projectName) {
-		bot.menu("File").menu("New").menu("Project...").click();
+		newMenu().menu("Project...").click();
 
 		SWTBotShell shell = bot.shell("New Project");
 		shell.activate();
-		SWTBotTreeItem categoryNode = bot.tree().expandNode(CATEGORY_NAME);
+		SWTBotTreeItem categoryNode = shell.bot().tree().expandNode(CATEGORY_NAME);
 		waitForNodes(categoryNode);
 		categoryNode.select(projectType);
-		bot.button("Next >").click();
+		shell.bot().button("Next >").click();
 
-		bot.textWithLabel("Project name:").setText(TEST_PROJECT);
+		shell.bot().textWithLabel("Project name:").setText(TEST_PROJECT);
 
-		bot.button("Finish").click();
+		shell.bot().button("Finish").click();
 
 		// creation of a project might require some time
 		bot.waitUntil(shellCloses(shell), SWTBotPreferences.TIMEOUT);
@@ -187,14 +190,18 @@ public abstract class AbstractJavammSwtbotTest {
 		assertTrue("Project doesn't exist", isProjectCreated(projectName));
 	}
 
+	private SWTBotMenu newMenu() {
+		return workbenchShell.menu().menu("File").menu("New");
+	}
+
 	protected void createFile(String fileType, String name, String...path) {
-		bot.menu("File").menu("New").menu(fileType).click();
+		newMenu().menu(fileType).click();
 
 		SWTBotShell shell = bot.shell(fileType);
 		shell.activate();
-		bot.textWithLabel("Name:").setText(name);
+		shell.bot().textWithLabel("Name:").setText(name);
 
-		bot.button("Finish").click();
+		shell.bot().button("Finish").click();
 
 		// creation of a file might require some time
 		bot.waitUntil(shellCloses(shell), SWTBotPreferences.TIMEOUT);
@@ -205,18 +212,18 @@ public abstract class AbstractJavammSwtbotTest {
 
 	protected void importExampleProjectAndAssertNoErrorMarker(String projectType,
 			String mainProjectId) throws CoreException {
-		bot.menu("File").menu("New").menu("Other...").click();
+		newMenu().menu("Other...").click();
 
-		SWTBotShell shell = bot.shell("Select a wizard");
+		SWTBotShell shell = bot.shell("New");
 		shell.activate();
-		SWTBotTreeItem categoryNode = bot.tree().expandNode(CATEGORY_NAME);
+		SWTBotTreeItem categoryNode = shell.bot().tree().expandNode(CATEGORY_NAME);
 		waitForNodes(categoryNode);
 		SWTBotTreeItem examplesNode = categoryNode.expandNode("Examples");
 		waitForNodes(examplesNode);
 		examplesNode.select(projectType);
-		bot.button("Next >").click();
+		shell.bot().button("Next >").click();
 
-		bot.button("Finish").click();
+		shell.bot().button("Finish").click();
 
 		// creation of a project might require some time
 		bot.waitUntil(shellCloses(shell), SWTBotPreferences.TIMEOUT);

@@ -18,3 +18,4 @@ buildroot
 target
 #generated
 generated-sources
+.tycho-consumer-pom.xml

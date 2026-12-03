@@ -152,7 +152,8 @@ public class JavammContentAssistTest extends AbstractContentAssistTest {
 	public void testProposalAndImportForListType() throws Exception {
 		newBuilder()
 			.append("int m(LinkedL")
-			.applyProposal("LinkedList")
+			.assertProposal("java.util.LinkedList")
+			.apply()
 			.expectContent(
 				handleLineSeparator(
 					"import java.util.LinkedList;\n"

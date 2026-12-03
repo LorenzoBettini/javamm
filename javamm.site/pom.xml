@@ -38,6 +38,12 @@
               <goals>
                 <goal>archive-products</goal>
               </goals>
+              <configuration>
+                <formats>
+                  <linux>zip</linux>
+                  <macosx>zip</macosx>
+                </formats>
+              </configuration>
             </execution>
           </executions>
           <configuration>
@@ -216,8 +222,8 @@
             </executions>
           </plugin>
           <plugin>
-            <groupId>org.eclipse.tycho.extras</groupId>
-            <artifactId>tycho-eclipserun-plugin</artifactId>
+            <groupId>org.eclipse.tycho</groupId>
+            <artifactId>tycho-eclipse-plugin</artifactId>
             <configuration>
               <repositories>
                 <repository>
@@ -252,10 +258,6 @@
                   <type>eclipse-plugin</type>
                 </dependency>
                 <dependency>
-                  <artifactId>org.eclipse.equinox.ds</artifactId>
-                  <type>eclipse-plugin</type>
-                </dependency>
-                <dependency>
                   <artifactId>org.eclipse.core.net</artifactId>
                   <type>eclipse-plugin</type>
                 </dependency>
@@ -270,7 +272,7 @@
                   <goal>eclipse-run</goal>
                 </goals>
                 <configuration>
-                  <applicationsArgs>
+                  <applicationArgs>
                     <args>-application</args>
                     <args>org.eclipse.ant.core.antRunner</args>
                     <args>-buildfile</args>
@@ -282,14 +284,14 @@
                     <args>-DbuildQualifier=${buildQualifier}</args>
                     <args>-DparsedVersion.majorVersion=${parsedVersion.majorVersion}</args>
                     <args>-DparsedVersion.minorVersion=${parsedVersion.minorVersion}</args>
-                  </applicationsArgs>
+                  </applicationArgs>
                 </configuration>
               </execution>
               <execution>
                 <id>verify-feature-installation</id>
                 <configuration>
                   <jvmArgs>-Declipse.p2.mirrors=true</jvmArgs>
-                  <applicationsArgs>
+                  <applicationArgs>
                     <args>-consoleLog</args>
                     <args>-application</args>
                     <args>org.eclipse.equinox.p2.director</args>
@@ -301,7 +303,7 @@
                     <args>${sites}</args>
                     <args>-installIUs</args>
                     <args>${features}</args>
-                  </applicationsArgs>
+                  </applicationArgs>
                 </configuration>
                 <goals>
                   <goal>eclipse-run</goal>
