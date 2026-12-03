@@ -309,12 +309,8 @@
         <artifactId>target-platform-configuration</artifactId>
         <configuration>
           <target>
-            <artifact>
-              <groupId>javamm</groupId>
-              <artifactId>javamm.targetplatform</artifactId>
-              <version>${project.version}</version>
-              <classifier>${target-file-name}</classifier>
-            </artifact>
+            <!-- Keep the workspace target available in partial reactors selected with -pl/-am. -->
+            <file>${maven.multiModuleProjectDirectory}/javamm.targetplatform/${target-file-name}.target</file>
           </target>
         </configuration>
       </plugin>
