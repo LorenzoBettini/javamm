@@ -6,7 +6,6 @@ Bundle-Version: 1.15.0.qualifier
 Bundle-SymbolicName: javamm.tests; singleton:=true
 Bundle-ActivationPolicy: lazy
 Require-Bundle: javamm,
- javamm.ui,
  org.eclipse.core.runtime,
  org.eclipse.jdt.core,
  org.eclipse.xtext.xbase.lib;bundle-version="2.13.0",
