@@ -1,6 +1,6 @@
 package javamm.tests;
 
-import static org.eclipse.xtext.xbase.lib.IterableExtensions.last;
+import static org.eclipse.xtext.xbase.lib.IterableExtensions.lastOrNull;
 import static org.junit.Assert.assertEquals;
 
 import org.eclipse.xtext.testing.util.ParseHelper;
@@ -15,7 +15,6 @@ import org.eclipse.xtext.xbase.XInstanceOfExpression;
 import org.eclipse.xtext.xbase.XMemberFeatureCall;
 import org.eclipse.xtext.xbase.XUnaryOperation;
 import org.eclipse.xtext.xbase.lib.Extension;
-import org.eclipse.xtext.xbase.lib.IterableExtensions;
 import org.eclipse.xtext.xbase.lib.Procedures.Procedure1;
 
 import com.google.inject.Inject;
@@ -68,7 +67,7 @@ public abstract class JavammAbstractTest {
 
 	protected XExpression getMainLastExpression(CharSequence input) throws Exception {
 		XBlockExpression main = getMainBlock(input);
-		return last(main.getExpressions());
+		return lastOrNull(main.getExpressions());
 	}
 
 	protected XBlockExpression getMainBlock(CharSequence input) throws Exception {
@@ -84,8 +83,8 @@ public abstract class JavammAbstractTest {
 	}
 
 	protected void assertLastMethodLastExpression(CharSequence input, Procedure1<? super XExpression> tester) throws Exception {
-		JavammMethod method = IterableExtensions.<JavammMethod>last(parseHelper.parse(input).getJavammMethods());
-		applyTester(last(((XBlockExpression) method.getBody()).getExpressions()), tester);
+		JavammMethod method = lastOrNull(parseHelper.parse(input).getJavammMethods());
+		applyTester(lastOrNull(((XBlockExpression) method.getBody()).getExpressions()), tester);
 	}
 
 	protected XJArrayConstructorCall getVariableDeclarationRightAsArrayConstructorCall(XExpression it) {
