@@ -47,7 +47,7 @@ public class JavammJvmModelInferrer extends AbstractModelInferrer {
 	@Override
 	public void infer(EObject element, IJvmDeclaredTypeAcceptor acceptor, boolean isPreIndexingPhase) {
 		if (element instanceof JavammProgram program) {
-			_infer(program, acceptor, isPreIndexingPhase);
+			inferProgram(program, acceptor, isPreIndexingPhase);
 		} else if (element != null) {
 			super.infer(element, acceptor, isPreIndexingPhase);
 		} else {
@@ -56,7 +56,7 @@ public class JavammJvmModelInferrer extends AbstractModelInferrer {
 		}
 	}
 
-	protected void _infer(JavammProgram program, IJvmDeclaredTypeAcceptor acceptor, boolean isPreIndexingPhase) {
+	protected void inferProgram(JavammProgram program, IJvmDeclaredTypeAcceptor acceptor, boolean isPreIndexingPhase) {
 		var main = program.getMain();
 		var className = qualifiedNameProvider.getFullyQualifiedName(program);
 		acceptor.accept(typesBuilder.toClass(program, className), type -> {
