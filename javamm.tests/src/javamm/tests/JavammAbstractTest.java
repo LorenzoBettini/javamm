@@ -42,13 +42,13 @@ public abstract class JavammAbstractTest {
 	@Extension
 	protected JavammInputs javammInputs;
 
-	protected JavammProgram parseAndAssertNoErrors(CharSequence input) throws Exception {
+	protected JavammProgram assertNoErrorsAfterParsing(CharSequence input) throws Exception {
 		JavammProgram result = parseHelper.parse(input);
 		validationTestHelper.assertNoErrors(result);
 		return result;
 	}
 
-	protected JavammProgram parseAndAssertNoIssues(CharSequence input) throws Exception {
+	protected JavammProgram assertNoIssuesAfterParsing(CharSequence input) throws Exception {
 		JavammProgram result = parseHelper.parse(input);
 		validationTestHelper.assertNoIssues(result);
 		return result;

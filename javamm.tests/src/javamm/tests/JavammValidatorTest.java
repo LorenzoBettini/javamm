@@ -228,7 +228,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testNoDeadCodeWithAdditionalSemicolons() throws Exception {
-		parseAndAssertNoErrors(javammInputs.additionalSemicolons());
+		assertNoErrorsAfterParsing(javammInputs.additionalSemicolons());
 	}
 
 	@Test
@@ -242,7 +242,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testNoDeadCodeWithBreakInAWhileWithConditionAlwaysTrue() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			int d = 1;
 			while (1 == 1) {
 				d++;
@@ -279,7 +279,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testNoDeadCodeWithBreakInADoWhileWithConditionAlwaysTrue() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			int d = 1;
 			do {
 				d++;
@@ -292,7 +292,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testNoDeadCodeWithBreakInSingleIfBranchInADoWhileWithConditionAlwaysTrue() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			int d = 1;
 			do {
 				d++;
@@ -320,7 +320,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testNoDeadCodeWithBreakInABasicForLoopWithConditionAlwaysTrue() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			int d = 1;
 			for (;;) {
 				d++;
@@ -448,7 +448,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testBooleanLiteralAssignableToBoolean() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			boolean b = true;
 			""");
 	}
@@ -539,17 +539,6 @@ public class JavammValidatorTest extends JavammAbstractTest {
 			"""));
 	}
 
-	//	}
-	//	@Test def void testWarningSwitchMissingDefaultBranchForPrimitiveType() {
-	//		'''
-	//		void move(int p) {
-	//			switch (p) {
-	//				case 0: System.out.println("0");
-	//			}
-	//		}
-	//		'''.parse.assertIssuesAsStrings("Missing default branch for switch expression with primitive type")
-	//	}
-
 	@Test
 	public void testMissingSemicolonInAssignment() throws Exception {
 		assertMissingSemicolon(parseHelper.parse("""
@@ -627,7 +616,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testTwoSemicolonsInImportIsOk() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			import java.util.List;;
 			""");
 	}
@@ -664,7 +653,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testMissingParenthesesForArrayLengthOK() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			int i = args.length;
 			""");
 	}
@@ -770,7 +759,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 			void n() {}
 			int m(int i) { return 0; }
 			""";
-		parseAndAssertNoErrors(input);
+		assertNoErrorsAfterParsing(input);
 	}
 
 	@Test
@@ -858,7 +847,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testArrayUsedWhenAssigningToItsElements() throws Exception {
-		parseAndAssertNoIssues("""
+		assertNoIssuesAfterParsing("""
 			{
 				int[] i = { 0 };
 				i[0] = 1;
@@ -888,7 +877,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testPostfixOnArrayAccess() throws Exception {
-		parseAndAssertNoIssues("""
+		assertNoIssuesAfterParsing("""
 
 			int i = 0;
 			int[] a = {1,2,3,4};
@@ -929,7 +918,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testArrayAccessOnMemberFeatureCallAndClone() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			// clone has a generic type, so the result is inferred
 			int[] a = null;
 			int[] cl1 = a.clone(); // OK
@@ -962,7 +951,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testArrayAccessOnMemberFeatureCallAndClone4() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			// clone has a generic type, so the result is inferred
 			String[][] a = null;
 			String[] cl1 = a[0].clone();
@@ -986,7 +975,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testMaxValueChar() throws Exception {
-		parseAndAssertNoErrors("char c = 65535;");
+		assertNoErrorsAfterParsing("char c = 65535;");
 	}
 
 	@Test
@@ -997,25 +986,25 @@ public class JavammValidatorTest extends JavammAbstractTest {
 	@Test
 	public void testNegativeCanBeAssignedToShort() throws Exception {
 		// https://github.com/LorenzoBettini/javamm/issues/53
-		parseAndAssertNoErrors("short s = -10000;");
+		assertNoErrorsAfterParsing("short s = -10000;");
 	}
 
 	@Test
 	public void testDoubleNegativeCanBeAssignedToShort() throws Exception {
 		// https://github.com/LorenzoBettini/javamm/issues/53
-		parseAndAssertNoErrors("short s = -(-10000);");
+		assertNoErrorsAfterParsing("short s = -(-10000);");
 	}
 
 	@Test
 	public void testNegativePositiveCanBeAssignedToShort() throws Exception {
 		// https://github.com/LorenzoBettini/javamm/issues/53
-		parseAndAssertNoErrors("short s = -(+10000);");
+		assertNoErrorsAfterParsing("short s = -(+10000);");
 	}
 
 	@Test
 	public void testPositiveCanBeAssignedToChar() throws Exception {
 		// https://github.com/LorenzoBettini/javamm/issues/53
-		parseAndAssertNoErrors("char c = +10;");
+		assertNoErrorsAfterParsing("char c = +10;");
 	}
 
 	@Test
@@ -1116,7 +1105,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testFinalVariableCanBeAssignedAfterDeclaration() throws Exception {
-		parseAndAssertNoIssues("""
+		assertNoIssuesAfterParsing("""
 			final int i;
 			i = 0;
 			System.out.println(i);
@@ -1125,7 +1114,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testAdditionalFinalVariableCanBeAssignedAfterDeclaration() throws Exception {
-		parseAndAssertNoIssues("""
+		assertNoIssuesAfterParsing("""
 			final int i = 0, j;
 			j = 1;
 			System.out.println(i + j);
@@ -1170,7 +1159,7 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testAssignmentToFinalArrayVariableElementOk() throws Exception {
-		parseAndAssertNoIssues("""
+		assertNoIssuesAfterParsing("""
 			final int[] i = {0};
 			i[0] = 0;
 			""");
@@ -1204,12 +1193,12 @@ public class JavammValidatorTest extends JavammAbstractTest {
 
 	@Test
 	public void testAssignmentToParameter() throws Exception {
-		parseAndAssertNoErrors(javammInputs.assignToParam());
+		assertNoErrorsAfterParsing(javammInputs.assignToParam());
 	}
 
 	@Test
 	public void testInstanceOfWithoutExplicitCast() throws Exception {
-		parseAndAssertNoIssues("""
+		assertNoIssuesAfterParsing("""
 			import java.util.Date;
 
 			Object d = new Date();

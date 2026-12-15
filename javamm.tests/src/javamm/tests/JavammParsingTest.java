@@ -77,15 +77,6 @@ public class JavammParsingTest extends JavammAbstractTest {
 		});
 	}
 
-	//	@Test def void testFeatureCallIndex() {
-	//		'''
-	//		int[] m() { return null; }
-	//		m()[0] = 1;
-	//		'''.parse => [
-	//			assertTrue((main.expressions.head as JavammXAssignment).index instanceof XNumberLiteral)
-	//		]
-	//	}
-
 	@Test
 	public void testFeatureCallIndex2() throws Exception {
 		assertMainLastExpression("""
@@ -259,7 +250,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 		assertMainLastExpression("""
 			int[] a = new int[][][] {
 			""",
-			expression -> getArrayLiteral(expression));
+			this::getArrayLiteral);
 	}
 
 	@Test
@@ -488,7 +479,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 			int[][] arr;
 			arr[0].length;
 			""",
-			expression -> getMemberCallTargetArrayAccess(expression));
+			this::getMemberCallTargetArrayAccess);
 	}
 
 	@Test
@@ -508,7 +499,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 		assertMainLastExpression("""
 			(int) ;
 			""",
-			expression -> getFeatureCall(expression));
+			this::getFeatureCall);
 	}
 
 	@Test
@@ -625,7 +616,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 
 	@Test
 	public void testImportSection() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			import java.util.List;
 			import java.io.IOException;
 
@@ -635,7 +626,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 
 	@Test
 	public void testImportSectionWithWildcards() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			import java.util.*;
 			import java.io.IOException;
 
@@ -645,7 +636,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 
 	@Test
 	public void testImportSectionWithStaticImport() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			import static java.util.Arrays.asList;
 
 			asList(null);
@@ -654,7 +645,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 
 	@Test
 	public void testImportSectionWithStaticImportAndWildcard() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			import static java.util.Arrays.*;
 
 			asList(null);
@@ -671,7 +662,7 @@ public class JavammParsingTest extends JavammAbstractTest {
 
 	@Test
 	public void testEmptyStatementNoErrors() throws Exception {
-		parseAndAssertNoErrors("""
+		assertNoErrorsAfterParsing("""
 			;
 			""");
 	}
