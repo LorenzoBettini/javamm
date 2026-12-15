@@ -56,8 +56,8 @@ public abstract class JavammAbstractTest {
 
 	protected void assertEqualsStrings(CharSequence expected, CharSequence actual) {
 		assertEquals(
-			expected.toString().replace("\r", ""),
-			actual.toString());
+			expected.toString().replace("\r\n", "\n"),
+			actual.toString().replace("\r\n", "\n"));
 	}
 
 	protected void assertMainLastExpression(CharSequence input, Procedure1<? super XExpression> tester) throws Exception {
@@ -75,8 +75,8 @@ public abstract class JavammAbstractTest {
 	}
 
 	protected void applyTester(XExpression last, Procedure1<? super XExpression> tester) {
-		if ((last instanceof XJSemicolonStatement)) {
-			tester.apply(((XJSemicolonStatement) last).getExpression());
+		if (last instanceof XJSemicolonStatement statement) {
+			tester.apply(statement.getExpression());
 		} else {
 			tester.apply(last);
 		}
