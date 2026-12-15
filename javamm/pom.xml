@@ -41,11 +41,6 @@
           </dependency>
         </dependencies>
       </plugin>
-      <!-- Explicitly call xtend-maven-plugin after mwe2 -->
-      <plugin>
-        <groupId>org.eclipse.xtext</groupId>
-        <artifactId>xtend-maven-plugin</artifactId>
-      </plugin>
     </plugins>
   </build>
 

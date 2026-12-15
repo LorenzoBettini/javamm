@@ -5,6 +5,7 @@ package javamm;
 
 import com.google.inject.Binder;
 import com.google.inject.name.Names;
+import javamm.jvmmodel.JavammJvmModelInferrer;
 import javamm.scoping.JavammImportedNamespaceScopeProvider;
 import javamm.scoping.JavammQualifiedNameProvider;
 import javamm.validation.JavammConfigurableIssueCodes;
@@ -14,12 +15,17 @@ import org.eclipse.xtext.scoping.IScopeProvider;
 import org.eclipse.xtext.scoping.impl.AbstractDeclarativeScopeProvider;
 import org.eclipse.xtext.validation.ConfigurableIssueCodesProvider;
 import org.eclipse.xtext.validation.IDiagnosticConverter;
+import org.eclipse.xtext.xbase.jvmmodel.IJvmModelInferrer;
 
 /**
  * Use this class to register components to be used at runtime / without the
  * Equinox extension registry.
  */
 public class JavammRuntimeModule extends AbstractJavammRuntimeModule {
+	public Class<? extends IJvmModelInferrer> bindIJvmModelInferrer() {
+		return JavammJvmModelInferrer.class;
+	}
+
 	public Class<? extends IDiagnosticConverter> bindIDiagnosticConverter() {
 		return JavammDiagnosticConverter.class;
 	}
