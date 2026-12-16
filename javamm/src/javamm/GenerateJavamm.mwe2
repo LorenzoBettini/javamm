@@ -37,7 +37,13 @@ Workflow {
 
 			// new added lines to enable Jbase
 			referencedResource = "platform:/resource/jbase/model/custom/Jbase.genmodel"
-			xbaseSupport = jbase.mwe2.generator.JbaseGeneratorFragment2 {}
+			xbaseSupport = jbase.mwe2.generator.JbaseGeneratorFragment2 {
+				generateXtendInferrer = false
+			}
+
+			junitSupport = {
+				generateXtendStub = false
+			}
 
 			serializer = {
 				generateXtendStub = false
@@ -52,7 +58,7 @@ Workflow {
 			}
 			formatter = {
 				generateStub = true
-				generateXtendStub = true
+				generateXtendStub = false
 			}
 		}
 	}
