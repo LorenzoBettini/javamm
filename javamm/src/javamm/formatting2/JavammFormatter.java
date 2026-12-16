@@ -15,14 +15,14 @@ public class JavammFormatter extends JbaseFormatter {
 	@Override
 	public void format(Object expression, IFormattableDocument document) {
 		switch (expression) {
-			case JavammProgram program -> _format(program, document);
-			case JavammMethod method -> _format(method, document);
-			case Main main -> _format(main, document);
+			case JavammProgram program -> formatProgram(program, document);
+			case JavammMethod method -> formatMethod(method, document);
+			case Main main -> formatMain(main, document);
 			case null, default -> super.format(expression, document);
 		}
 	}
 
-	public void _format(JavammProgram program, IFormattableDocument document) {
+	public void formatProgram(JavammProgram program, IFormattableDocument document) {
 		var importSection = program.getImportSection();
 		document.prepend(program, region -> {
 			// to avoid a useless newline at the beginning of the program
@@ -45,7 +45,7 @@ public class JavammFormatter extends JbaseFormatter {
 		format(program.getMain(), document);
 	}
 
-	public void _format(JavammMethod method, IFormattableDocument document) {
+	public void formatMethod(JavammMethod method, IFormattableDocument document) {
 		var returnType = method.getType();
 		document.prepend(returnType, this::noSpace);
 		document.append(returnType, this::oneSpace);
@@ -68,7 +68,7 @@ public class JavammFormatter extends JbaseFormatter {
 		format(method.getBody(), document);
 	}
 
-	public void _format(Main main, IFormattableDocument document) {
+	public void formatMain(Main main, IFormattableDocument document) {
 		formatExpressions(main.getExpressions(), document, false);
 	}
 }
